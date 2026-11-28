@@ -12,7 +12,7 @@ describe("site.config", () => {
     expect(site.name).toBe("Chhayvanichea Chorn");
     expect(site.email).toBe("chornchhayvanichea@gmail.com");
     expect(site.github).toBe("https://github.com/chornchhayvanichea");
-    expect(site.url).toMatch(/^https:\/\/.+/); // placeholder until a domain is deployed
+    expect(site.url).toBe("https://portfolio1-chi-ruby.vercel.app");
     expect(site.jobTitle).toBe("Junior Full-Stack Software Developer");
     expect(site.location).toBe("Cambodia · Open to remote");
     expect(site.resumeUrl).toBeNull();
@@ -25,6 +25,13 @@ describe("buildUrl", () => {
     expect(buildUrl("/")).toBe(`${base}/`);
     expect(buildUrl("/projects/blog-platform")).toBe(
       `${base}/projects/blog-platform`,
+    );
+  });
+
+  it("encodes each path segment", () => {
+    const base = site.url.replace(/\/+$/, "");
+    expect(buildUrl("/projects/hello world")).toBe(
+      `${base}/projects/hello%20world`,
     );
   });
 });
@@ -108,5 +115,23 @@ describe("softwareJsonLd", () => {
       codeRepository: "https://github.com/x/y",
     });
     expect(withRepo.codeRepository).toBe("https://github.com/x/y");
+  });
+
+  it("keeps languages and the full stack separate", () => {
+    const ld = softwareJsonLd({
+      name: "P",
+      description: "D",
+      programmingLanguage: ["Go"],
+      keywords: ["Go", "Cobra"],
+    });
+    expect(ld.programmingLanguage).toEqual(["Go"]);
+    expect(ld.keywords).toBe("Go, Cobra");
+
+    const noLanguages = softwareJsonLd({
+      name: "P",
+      description: "D",
+      programmingLanguage: [],
+    });
+    expect(noLanguages).not.toHaveProperty("programmingLanguage");
   });
 });

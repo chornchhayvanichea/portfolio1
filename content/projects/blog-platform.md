@@ -1,9 +1,13 @@
 ---
 title: Blog Platform
-description: A blog platform with a Laravel JSON API and a separate React single-page frontend — sign-up, posts, comments, likes, bookmarks, reports, and an admin dashboard.
+description: A blog platform with a Laravel JSON API and a React frontend — posts, comments, likes, bookmarks, reports, and an admin dashboard.
 stack: [Laravel, PHP, MySQL, React, Vite, Tailwind CSS, Ant Design]
+languages: [PHP, JavaScript, SQL]
 role: "Full-stack build — Laravel JSON API and React single-page frontend"
-featured: 1
+category: full-stack
+featured: true
+draft: false
+status: completed
 repo: https://github.com/chornchhayvanichea/blog-react
 ---
 

@@ -2,8 +2,12 @@ import { site } from "../site.config";
 
 export function buildUrl(path: string): string {
   const base = site.url.replace(/\/+$/, "");
-  const normalized = `/${path.replace(/^\/+/, "")}`;
-  return `${base}${normalized}`;
+  const segments = path
+    .replace(/^\/+/, "")
+    .split("/")
+    .filter(Boolean)
+    .map(encodeURIComponent);
+  return `${base}/${segments.join("/")}`;
 }
 
 export function pageSeo(input: {
@@ -55,6 +59,7 @@ export function softwareJsonLd(p: {
   name: string;
   description: string;
   programmingLanguage: string[];
+  keywords?: string[];
   codeRepository?: string;
 }): Record<string, unknown> {
   return {
@@ -62,7 +67,10 @@ export function softwareJsonLd(p: {
     "@type": "SoftwareSourceCode",
     name: p.name,
     description: p.description,
-    programmingLanguage: p.programmingLanguage,
+    ...(p.programmingLanguage.length
+      ? { programmingLanguage: p.programmingLanguage }
+      : {}),
+    ...(p.keywords?.length ? { keywords: p.keywords.join(", ") } : {}),
     author: { "@type": "Person", name: site.name, url: buildUrl("/") },
     ...(p.codeRepository ? { codeRepository: p.codeRepository } : {}),
   };

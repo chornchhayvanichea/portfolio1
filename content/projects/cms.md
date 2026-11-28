@@ -12,8 +12,12 @@ stack:
     PostgreSQL,
     Cloudflare R2,
   ]
+languages: [PHP, TypeScript, SQL]
 role: "Full-stack build — Laravel REST API, Nuxt frontend, admin dashboard"
-featured: 3
+category: full-stack
+featured: true
+draft: false
+status: completed
 repo: https://github.com/chornchhayvanichea/church-cms
 demo: https://church-cms-nu.vercel.app/
 ---

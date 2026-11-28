@@ -2,7 +2,12 @@
 import { site } from "#shared/site.config";
 
 const { data: projects } = await useAsyncData("home-projects", () =>
-  queryCollection("projects").order("featured", "ASC").all(),
+  queryCollection("projects")
+    .where("featured", "=", true)
+    .where("draft", "=", false)
+    .order("title", "ASC")
+    .limit(3)
+    .all(),
 );
 
 const stackGroups = [
@@ -70,15 +75,12 @@ useHead({
         <ProjectCard
           v-for="project in projects"
           :key="project.path"
-          :path="project.path"
-          :title="project.title"
-          :description="project.description"
-          :stack="project.stack"
-          :role="project.role"
-          :repo="project.repo"
-          :demo="project.demo"
+          :project="project"
         />
       </div>
+      <p class="section-link">
+        <NuxtLink to="/projects">View all projects →</NuxtLink>
+      </p>
     </section>
 
     <section class="stack" aria-labelledby="stack-title">

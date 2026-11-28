@@ -6,7 +6,7 @@ import { site } from "#shared/site.config";
   <header class="site-header">
     <NuxtLink to="/" class="brand">{{ site.name }}</NuxtLink>
     <nav class="site-nav" aria-label="Primary">
-      <NuxtLink to="/">Projects</NuxtLink>
+      <NuxtLink to="/projects">Projects</NuxtLink>
       <NuxtLink to="/about">About</NuxtLink>
       <NuxtLink to="/contact">Contact</NuxtLink>
       <ThemeToggle />

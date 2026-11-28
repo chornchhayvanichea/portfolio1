@@ -11,6 +11,7 @@ const year = new Date().getFullYear();
         <h2 class="site-footer__heading">Site</h2>
         <ul>
           <li><NuxtLink to="/">Home</NuxtLink></li>
+          <li><NuxtLink to="/projects">Projects</NuxtLink></li>
           <li><NuxtLink to="/about">About</NuxtLink></li>
           <li><NuxtLink to="/contact">Contact</NuxtLink></li>
         </ul>

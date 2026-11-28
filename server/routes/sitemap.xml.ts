@@ -1,18 +1,28 @@
+import { staticRoutes } from "../../shared/routes";
+import { projectCategories } from "../../shared/projects";
 import {
   buildSitemapLocs,
   buildSitemapXml,
 } from "../../shared/utils/sitemap";
 
-const staticPaths = ["/", "/about", "/contact"];
-
 export default eventHandler(async (event) => {
   const projects = await queryCollection(event, "projects")
-    .select("path")
+    .where("draft", "=", false)
+    .select("path", "category")
     .all();
-  const locs = buildSitemapLocs(
-    staticPaths,
-    projects.map((p) => p.path),
+
+  const publishedCategories = new Set(
+    projects.map((project) => project.category),
   );
+  const categoryPaths = projectCategories
+    .filter((category) => publishedCategories.has(category.slug))
+    .map((category) => `/projects/${category.slug}`);
+
+  const locs = buildSitemapLocs(staticRoutes, [
+    ...categoryPaths,
+    ...projects.map((project) => project.path),
+  ]);
+
   setHeader(event, "content-type", "application/xml");
   return buildSitemapXml(locs);
 });
