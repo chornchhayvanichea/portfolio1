@@ -1,5 +1,5 @@
 export const site = {
-  name: "Chorn Chhayvanichea",
+  name: "Chhayvanichea Chorn",
   email: "chornchhayvanichea@gmail.com",
   github: "https://github.com/chornchhayvanichea",
   url: "https://portfolio1-chi-ruby.vercel.app", // PLACEHOLDER — swap this single value once a domain is deployed

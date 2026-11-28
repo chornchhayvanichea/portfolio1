@@ -2,6 +2,7 @@
 title: Laundry Management System
 description: A full-stack application for managing laundromat operations — customers, orders, services, and payments — built with Go, Chi, Nuxt 4, and PostgreSQL.
 stack: [Go, Chi, Nuxt 4, Vue 3, TypeScript, PostgreSQL, Docker]
+role: "Full-stack build — Go API with Chi, Nuxt 4 frontend, PostgreSQL schema"
 featured: 1
 ---
 

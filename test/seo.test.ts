@@ -9,7 +9,7 @@ import {
 
 describe("site.config", () => {
   it("holds the pinned identity values", () => {
-    expect(site.name).toBe("Chorn Chhayvanichea");
+    expect(site.name).toBe("Chhayvanichea Chorn");
     expect(site.email).toBe("chornchhayvanichea@gmail.com");
     expect(site.github).toBe("https://github.com/chornchhayvanichea");
     expect(site.url).toMatch(/^https:\/\/.+/); // placeholder until a domain is deployed
@@ -37,7 +37,7 @@ describe("pageSeo", () => {
   });
 
   it("builds a unique title, description, canonical, and OG/Twitter tags", () => {
-    expect(seo.title).toBe("About — Chorn Chhayvanichea");
+    expect(seo.title).toBe("About — Chhayvanichea Chorn");
     expect(seo.meta).toContainEqual({
       name: "description",
       content: "About Chorn",
@@ -48,7 +48,7 @@ describe("pageSeo", () => {
     });
     expect(seo.meta).toContainEqual({
       property: "og:title",
-      content: "About — Chorn Chhayvanichea",
+      content: "About — Chhayvanichea Chorn",
     });
     expect(seo.meta).toContainEqual({
       property: "og:type",
@@ -77,7 +77,7 @@ describe("personJsonLd", () => {
     expect(personJsonLd()).toEqual({
       "@context": "https://schema.org",
       "@type": "Person",
-      name: "Chorn Chhayvanichea",
+      name: "Chhayvanichea Chorn",
       email: "mailto:chornchhayvanichea@gmail.com",
       url: buildUrl("/"),
       jobTitle: "Junior Full-Stack Software Developer",

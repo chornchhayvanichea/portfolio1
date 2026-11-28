@@ -40,6 +40,22 @@ useHead({
 <template>
   <article class="project-page">
     <h1>{{ project!.title }}</h1>
+    <div v-if="project!.repo || project!.demo" class="cta-row">
+      <a
+        v-if="project!.demo"
+        class="button"
+        :href="project!.demo"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Live demo</a>
+      <a
+        v-if="project!.repo"
+        class="button button--ghost"
+        :href="project!.repo"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Repository</a>
+    </div>
     <ContentRenderer v-if="project" :value="project" />
   </article>
 </template>

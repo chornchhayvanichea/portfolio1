@@ -24,15 +24,17 @@ useHead(
 
     <h2>What I work with</h2>
     <p>
-      On the backend I work with Go and the Chi router to build REST APIs, backed
-      by PostgreSQL and SQL. On the frontend I work with TypeScript, JavaScript,
-      Vue 3, and Nuxt 4. Docker and Docker Compose cover local orchestration, and
-      Git fits into an Arch Linux + Neovim workflow.
+      On the backend I work with Go and the Chi router to build REST APIs,
+      backed by PostgreSQL and SQL. On the frontend I work with TypeScript,
+      JavaScript, Vue 3, and Nuxt 4. Docker and Docker Compose cover local
+      orchestration, and Git fits into an Arch Linux + Neovim workflow.
     </p>
 
     <h2>What I'm interested in</h2>
     <ul>
-      <li>Backend engineering — how APIs and services are designed and built</li>
+      <li>
+        Backend engineering — how APIs and services are designed and built
+      </li>
       <li>Go and Rust</li>
       <li>How software systems work internally</li>
       <li>An Arch Linux + Neovim development workflow</li>

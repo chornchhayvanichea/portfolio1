@@ -7,6 +7,7 @@ export default defineContentConfig({
       source: "projects/*.md",
       schema: z.object({
         stack: z.array(z.string()).default([]),
+        role: z.string().optional(),
         featured: z.number().default(99),
         repo: z.string().optional(),
         demo: z.string().optional(),
