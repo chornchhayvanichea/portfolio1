@@ -21,19 +21,17 @@ defineProps<{
       <li v-for="tech in stack" :key="tech" class="tag">{{ tech }}</li>
     </ul>
     <div v-if="repo || demo" class="project-card__links">
-      <a
-        v-if="repo"
-        :href="repo"
-        target="_blank"
-        rel="noopener noreferrer"
-      >Repository</a>
+      <a v-if="repo" :href="repo" target="_blank" rel="noopener noreferrer"
+        >Repository</a
+      >
       <a
         v-if="demo"
         :href="demo"
         class="button"
         target="_blank"
         rel="noopener noreferrer"
-      >Live demo</a>
+        >Live demo</a
+      >
     </div>
     <NuxtLink :to="path" class="project-card__cta"
       >Read Case Study <span aria-hidden="true">→</span></NuxtLink

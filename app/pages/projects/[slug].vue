@@ -47,14 +47,16 @@ useHead({
         :href="project!.demo"
         target="_blank"
         rel="noopener noreferrer"
-      >Live demo</a>
+        >Live demo</a
+      >
       <a
         v-if="project!.repo"
         class="button button--ghost"
         :href="project!.repo"
         target="_blank"
         rel="noopener noreferrer"
-      >Repository</a>
+        >Repository</a
+      >
     </div>
     <ContentRenderer v-if="project" :value="project" />
   </article>

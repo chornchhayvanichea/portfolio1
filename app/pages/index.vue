@@ -9,7 +9,7 @@ const stackGroups = [
   {
     name: "Backend & DB",
     tone: "backend",
-    items: ["Go", "Chi", "REST APIs", "PostgreSQL", "SQL"],
+    items: ["Go", "Chi", "REST APIs", "PostgreSQL", "SQL", "Laravel"],
   },
   {
     name: "Frontend",
@@ -19,7 +19,7 @@ const stackGroups = [
   {
     name: "DevOps & Tools",
     tone: "devops",
-    items: ["Docker", "Docker Compose", "Git", "Neovim", "Arch Linux"],
+    items: ["Docker", "Docker Compose", "Git", "Linux"],
   },
 ];
 
@@ -48,8 +48,8 @@ useHead({
       <p class="hero__subtitle">{{ site.jobTitle }}</p>
       <p class="hero__lede">
         I build web applications end to end — PostgreSQL schemas, Go APIs, and
-        Vue 3 frontends — and I document how each piece works, not just what
-        it does.
+        Vue 3 frontends — and I document how each piece works, not just what it
+        does.
       </p>
       <p class="hero__location">{{ site.location }}</p>
       <div class="cta-row">
@@ -59,7 +59,8 @@ useHead({
           :href="site.github"
           target="_blank"
           rel="noopener noreferrer"
-        >GitHub</a>
+          >GitHub</a
+        >
       </div>
     </section>
 

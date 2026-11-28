@@ -19,7 +19,9 @@ const year = new Date().getFullYear();
         <h2 class="site-footer__heading">Elsewhere</h2>
         <ul>
           <li>
-            <a :href="site.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a :href="site.github" target="_blank" rel="noopener noreferrer"
+              >GitHub</a
+            >
           </li>
           <li><a :href="`mailto:${site.email}`">Email</a></li>
           <li v-if="site.resumeUrl"><a :href="site.resumeUrl">CV</a></li>
