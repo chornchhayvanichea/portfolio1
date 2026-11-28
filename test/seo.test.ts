@@ -23,8 +23,8 @@ describe("buildUrl", () => {
   it("joins the configured domain with the path", () => {
     const base = site.url.replace(/\/+$/, "");
     expect(buildUrl("/")).toBe(`${base}/`);
-    expect(buildUrl("/projects/laundry-management-system")).toBe(
-      `${base}/projects/laundry-management-system`,
+    expect(buildUrl("/projects/blog-platform")).toBe(
+      `${base}/projects/blog-platform`,
     );
   });
 });

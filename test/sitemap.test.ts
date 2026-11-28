@@ -10,18 +10,15 @@ describe("buildSitemapLocs", () => {
   it("assembles static and project routes into absolute sitemap URLs", () => {
     const locs = buildSitemapLocs(
       ["/", "/about", "/contact"],
-      [
-        "/projects/laundry-management-system",
-        "/projects/portfolio-site",
-      ],
+      ["/projects/blog-platform", "/projects/cms"],
     );
 
     expect(locs).toEqual([
       buildUrl("/"),
       buildUrl("/about"),
       buildUrl("/contact"),
-      buildUrl("/projects/laundry-management-system"),
-      buildUrl("/projects/portfolio-site"),
+      buildUrl("/projects/blog-platform"),
+      buildUrl("/projects/cms"),
     ]);
 
     const xml = buildSitemapXml(locs);
