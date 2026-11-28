@@ -22,3 +22,9 @@ logs
 .env
 .env.*
 !.env.example
+
+# Local agent docs (not part of the site)
+AGENTS.md
+docs/superpowers/
+
+
