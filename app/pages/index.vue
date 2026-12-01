@@ -13,17 +13,14 @@ const { data: projects } = await useAsyncData("home-projects", () =>
 const stackGroups = [
   {
     name: "Backend & DB",
-    tone: "backend",
     items: ["Go", "Chi", "REST APIs", "PostgreSQL", "SQL", "Laravel"],
   },
   {
     name: "Frontend",
-    tone: "frontend",
     items: ["TypeScript", "JavaScript", "Vue 3", "Nuxt 4"],
   },
   {
     name: "DevOps & Tools",
-    tone: "devops",
     items: ["Docker", "Docker Compose", "Git", "Linux"],
   },
 ];
@@ -89,12 +86,7 @@ useHead({
         <div v-for="group in stackGroups" :key="group.name" class="stack-group">
           <h3>{{ group.name }}</h3>
           <ul class="tag-list" :aria-label="group.name">
-            <li
-              v-for="tech in group.items"
-              :key="tech"
-              class="tag"
-              :class="`tag--${group.tone}`"
-            >
+            <li v-for="tech in group.items" :key="tech" class="tag">
               {{ tech }}
             </li>
           </ul>

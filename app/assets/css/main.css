@@ -1,26 +1,25 @@
-/* Design tokens — one brand accent, 1px borders, system fonts.
-   The stack-dot colors are category markers, not second brand accents. */
+/* Design tokens — OpenCode (getdesign.md/opencode.ai): warm cream canvas, ink
+   as the brand color, one monospace face, hairline borders, 4px radius, flat
+   (no shadows or gradients). Dark mode inverts the same ink/canvas pair. */
 :root {
-  --bg: #fafafa;
-  --fg: #111827;
-  --muted: #6b7280;
-  --border-color: #d1d5db;
-  --accent: #2563eb;
-  --accent-fg: #ffffff;
-  --surface: #ffffff;
-  --ok: #16a34a;
-  --ok-soft: rgb(22 163 74 / 0.15);
-  --dot-backend: #2563eb;
-  --dot-frontend: #0d9488;
-  --dot-devops: #d97706;
+  --bg: #fdfcfc;
+  --fg: #201d1d;
+  --muted: #646262;
+  --border-color: rgb(15 0 0 / 0.12);
+  --border-strong: #646262;
+  --accent: #201d1d;
+  --accent-fg: #fdfcfc;
+  --accent-press: #0f0000;
+  --surface: #f8f7f7;
+  --surface-card: #f1eeee;
+  --ok: #30d158;
+  --warn: #ff9f0a;
 
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji";
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-    "Liberation Mono", monospace;
+  --font-mono: "Berkeley Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace,
+    SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
 
-  --max-w: 56rem;
+  --max-w: 60rem;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -29,9 +28,9 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
-  --space-8: 4rem;
+  --space-8: 6rem;
 
-  --radius: 6px;
+  --radius: 4px;
 }
 
 html {
@@ -40,18 +39,16 @@ html {
 
 html[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #07080a;
-  --fg: #f1f5f9;
-  --muted: #94a3b8;
-  --border-color: #252a31;
-  --accent: #60a5fa;
-  --accent-fg: #0a0a0a;
-  --surface: #0b0d10;
-  --ok: #4ade80;
-  --ok-soft: rgb(74 222 128 / 0.18);
-  --dot-backend: #60a5fa;
-  --dot-frontend: #2dd4bf;
-  --dot-devops: #fbbf24;
+  --bg: #201d1d;
+  --fg: #fdfcfc;
+  --muted: #9a9898;
+  --border-color: rgb(253 252 252 / 0.14);
+  --border-strong: #9a9898;
+  --accent: #fdfcfc;
+  --accent-fg: #201d1d;
+  --accent-press: #ffffff;
+  --surface: #292525;
+  --surface-card: #302c2c;
 }
 
 *,
@@ -62,13 +59,13 @@ html[data-theme='dark'] {
 
 body {
   margin: 0 auto;
-  padding: var(--space-6) var(--space-5) var(--space-8);
+  padding: var(--space-5) var(--space-5) var(--space-7);
   max-width: var(--max-w);
   background-color: var(--bg);
   color: var(--fg);
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -78,27 +75,25 @@ h2,
 h3,
 h4 {
   margin: 0 0 var(--space-4);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 h1 {
-  font-size: clamp(2.25rem, 6vw, 3rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.75rem, 5vw, 2.375rem);
+  line-height: 1.25;
 }
 
+/* Section label: bold line over a hairline rule. */
 h2 {
-  margin-top: var(--space-7);
-  font-size: 1.5rem;
-  font-weight: 600;
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-color);
 }
 
 h3 {
   margin-top: var(--space-5);
-  font-size: 1.15rem;
-  font-weight: 600;
 }
 
 p {
@@ -123,6 +118,19 @@ li + li {
   margin-top: var(--space-1);
 }
 
+/* ASCII bracket bullets are the brand's only iconography. */
+.project-page ul,
+.prose-page ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.project-page ul li::before,
+.prose-page ul li::before {
+  content: '[+] ';
+  color: var(--muted);
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -136,13 +144,13 @@ pre {
 
 pre {
   overflow-x: auto;
-  padding: var(--space-4);
-  border: 1px solid var(--border-color);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius);
+  background-color: var(--surface-card);
 }
 
 a {
-  color: var(--accent);
+  color: var(--fg);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -153,7 +161,7 @@ a:hover {
 }
 
 button {
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-1) var(--space-4);
   border: 1px solid var(--accent);
   border-radius: var(--radius);
   background-color: var(--accent);
@@ -163,14 +171,14 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--fg);
   outline-offset: 2px;
 }
 
 .card {
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
-  padding: var(--space-5);
+  padding: var(--space-4);
   background-color: var(--surface);
 }
 
@@ -184,12 +192,12 @@ button {
   align-items: center;
   gap: var(--space-2);
   margin: 0 0 var(--space-4);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  line-height: 1.8;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  font-size: 0.875rem;
+  line-height: 2;
 }
 
 .status-pill::before {
@@ -198,27 +206,23 @@ button {
   height: 0.5rem;
   border-radius: 50%;
   background-color: var(--ok);
-  box-shadow: 0 0 0 3px var(--ok-soft);
 }
 
 .status-pill--in-progress::before {
-  background-color: var(--dot-devops);
-  box-shadow: none;
+  background-color: var(--warn);
 }
 
 .status-pill--experimental::before {
-  background-color: var(--dot-frontend);
-  box-shadow: none;
+  background-color: var(--muted);
 }
 
 .hero__subtitle {
   margin-bottom: var(--space-1);
-  font-size: 1.125rem;
+  font-weight: 700;
 }
 
 .hero__lede {
   max-width: 42rem;
-  font-size: 1.0625rem;
 }
 
 .hero__location {
@@ -235,7 +239,8 @@ button {
 .button {
   display: inline-flex;
   align-items: center;
-  padding: var(--space-2) var(--space-4);
+  height: 2.25rem;
+  padding: 0 1.25rem;
   border: 1px solid var(--accent);
   border-radius: var(--radius);
   background-color: var(--accent);
@@ -245,24 +250,29 @@ button {
 }
 
 .button:hover {
+  background-color: var(--accent-press);
   text-decoration: none;
-  opacity: 0.88;
 }
 
 .button--ghost {
-  border-color: var(--border-color);
-  background-color: transparent;
+  border-color: var(--border-strong);
+  background-color: var(--bg);
   color: var(--fg);
 }
 
 .button--ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  background-color: var(--surface);
 }
 
 .project-grid {
   display: grid;
   gap: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .project-card {
@@ -271,9 +281,12 @@ button {
   gap: var(--space-3);
 }
 
+.project-card:hover {
+  border-color: var(--border-strong);
+}
+
 .project-card__title {
   margin: 0;
-  font-size: 1.15rem;
 }
 
 .project-card__title a {
@@ -282,11 +295,12 @@ button {
 }
 
 .project-card__title a:hover {
-  color: var(--accent);
+  text-decoration: underline;
 }
 
 .project-card__role {
   margin: 0;
+  color: var(--muted);
   font-size: 0.875rem;
 }
 
@@ -294,11 +308,6 @@ button {
   margin-top: auto;
   font-size: 0.875rem;
   font-weight: 500;
-  text-decoration: none;
-}
-
-.project-card__cta:hover {
-  text-decoration: underline;
 }
 
 .project-card__links {
@@ -324,56 +333,26 @@ button {
 
 .tag {
   padding: 0 var(--space-2);
-  border: 1px solid var(--border-color);
   border-radius: var(--radius);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.8;
-}
-
-.tag--backend,
-.tag--frontend,
-.tag--devops {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.tag--backend::before,
-.tag--frontend::before,
-.tag--devops::before {
-  content: '';
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-}
-
-.tag--backend::before {
-  background-color: var(--dot-backend);
-}
-
-.tag--frontend::before {
-  background-color: var(--dot-frontend);
-}
-
-.tag--devops::before {
-  background-color: var(--dot-devops);
+  background-color: var(--surface-card);
+  color: var(--fg);
+  font-size: 0.875rem;
+  line-height: 1.75;
 }
 
 .stack-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: var(--space-5);
 }
 
 .stack-group h3 {
   margin: 0 0 var(--space-3);
+}
+
+.stack-group h3::before {
+  content: '[+] ';
   color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .eyebrow {
@@ -384,7 +363,6 @@ button {
 
 .lede {
   max-width: 42rem;
-  font-size: 1.0625rem;
 }
 
 .section-link {
@@ -441,8 +419,7 @@ button {
 
 .brand {
   color: var(--fg);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -455,7 +432,7 @@ button {
 
 .site-nav a {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -479,8 +456,7 @@ button {
 }
 
 .theme-toggle:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--border-strong);
 }
 
 /* The init script sets data-theme before paint, so the icon never flips late. */
@@ -512,11 +488,10 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
 
 .site-footer__heading {
   margin: 0 0 var(--space-2);
+  padding: 0;
+  border: 0;
   color: var(--fg);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
 }
 
 .site-footer__col ul {
@@ -545,12 +520,31 @@ html[data-theme='dark'] .theme-toggle .icon-moon {
   text-decoration: underline;
 }
 
+@media (max-width: 40rem) {
+  :root {
+    --space-8: 3rem;
+  }
+}
+
 /* Themed elements only — no blanket transitions. */
 body,
 a,
 button,
 .card,
+.button,
 .site-header,
 .site-footer {
-  transition: color .15s, background-color .15s;
+  transition: color .15s, background-color .15s, border-color .15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  a,
+  button,
+  .card,
+  .button,
+  .site-header,
+  .site-footer {
+    transition: none;
+  }
 }
